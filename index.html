@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مدرسة الشمامة | تسجيل الطلاب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#FBF7EE;
+    --ivory-deep:#F3ECDA;
+    --green-deep:#2F4A3B;
+    --green-mid:#4C6B57;
+    --gold:#C79A3A;
+    --gold-soft:#E7CE94;
+    --ink:#26302A;
+    --ink-soft:#5B6560;
+    --white-petal:#FFFFFF;
+    --error:#B0483A;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Tajawal',sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Aref Ruqaa',serif;
+    color:var(--green-deep);
+  }
+  a{color:inherit;}
+
+  /* subtle jasmine texture background */
+  .texture{
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:
+      radial-gradient(circle at 8% 12%, rgba(199,154,58,0.06) 0, transparent 40%),
+      radial-gradient(circle at 92% 85%, rgba(76,107,87,0.08) 0, transparent 45%);
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    min-height:92vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:60px 20px 80px;
+    background:linear-gradient(180deg, var(--ivory) 0%, var(--ivory-deep) 100%);
+    overflow:hidden;
+  }
+  .branch{
+    position:absolute;
+    opacity:0.9;
+  }
+  .branch.tl{ top:-40px; right:-60px; width:340px; transform:rotate(15deg); }
+  .branch.br{ bottom:-60px; left:-70px; width:380px; transform:rotate(-160deg) scaleX(-1);}
+
+  .eyebrow{
+    letter-spacing:.35em;
+    font-size:13px;
+    color:var(--gold);
+    font-weight:700;
+    margin-bottom:18px;
+    z-index:1;
+  }
+  .school-name{
+    font-size:clamp(48px, 9vw, 96px);
+    line-height:1.1;
+    margin:0;
+    z-index:1;
+    position:relative;
+  }
+  .school-name .petal-dot{
+    display:inline-block;
+    width:.35em; height:.35em;
+    border-radius:50%;
+    background:var(--gold-soft);
+    margin:0 6px;
+    vertical-align:middle;
+    position:relative;
+    top:-.15em;
+  }
+  .tagline{
+    font-size:clamp(16px,2.4vw,20px);
+    color:var(--ink-soft);
+    max-width:560px;
+    margin:22px 0 40px;
+    z-index:1;
+    font-weight:400;
+  }
+  .cta-btn{
+    z-index:1;
+    background:var(--green-deep);
+    color:var(--ivory);
+    border:none;
+    padding:16px 46px;
+    border-radius:999px;
+    font-family:'Tajawal',sans-serif;
+    font-size:17px;
+    font-weight:700;
+    cursor:pointer;
+    box-shadow:0 8px 24px rgba(47,74,59,0.25);
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+  .cta-btn:hover{
+    transform:translateY(-3px);
+    background:var(--green-mid);
+    box-shadow:0 12px 30px rgba(47,74,59,0.32);
+  }
+  .cta-btn:focus-visible{ outline:3px solid var(--gold); outline-offset:3px; }
+
+  .stats-row{
+    z-index:1;
+    display:flex;
+    gap:48px;
+    margin-top:56px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .stat{ text-align:center; }
+  .stat b{
+    display:block;
+    font-family:'Aref Ruqaa',serif;
+    font-size:34px;
+    color:var(--green-deep);
+  }
+  .stat span{
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+
+  /* ===== DIVIDER ===== */
+  .divider-wrap{
+    display:flex; justify-content:center; padding:10px 0;
+    background:var(--ivory-deep);
+  }
+
+  /* ===== INFO SECTION ===== */
+  .info{
+    background:var(--ivory-deep);
+    padding:70px 24px 90px;
+    text-align:center;
+  }
+  .info h2{ font-size:clamp(28px,4vw,40px); margin-bottom:14px; }
+  .info p.lead{
+    max-width:680px; margin:0 auto 50px; color:var(--ink-soft); font-size:19px; line-height:1.9;
+  }
+  .cards{
+    max-width:980px; margin:0 auto;
+    display:grid; grid-template-columns:repeat(3,1fr); gap:26px;
+  }
+  .card{
+    background:var(--white-petal);
+    border-radius:20px;
+    padding:32px 24px;
+    box-shadow:0 6px 20px rgba(47,74,59,0.06);
+    border:1px solid rgba(199,154,58,0.15);
+    text-align:right;
+  }
+  .card .icon{ width:44px; height:44px; margin-bottom:16px; }
+  .card h3{ font-size:20px; margin:0 0 8px; }
+  .card p{ color:var(--ink-soft); font-size:14.5px; line-height:1.8; margin:0; }
+
+  /* ===== FORM SECTION ===== */
+  .form-section{
+    position:relative;
+    padding:90px 20px 110px;
+    background:var(--green-deep);
+    color:var(--ivory);
+  }
+  .form-section::before{
+    content:"";
+    position:absolute; top:0; left:0; right:0; height:60px;
+    background:var(--ivory-deep);
+    clip-path:polygon(0 0,100% 0,100% 0,0 100%);
+  }
+  .form-header{ text-align:center; max-width:640px; margin:0 auto 50px; position:relative; }
+  .form-header .eyebrow{ color:var(--gold-soft); }
+  .form-header h2{ color:var(--ivory); font-size:clamp(30px,4.5vw,42px); margin:10px 0; }
+  .form-header p{ color:#D9E2DB; font-size:15.5px; }
+
+  .form-card{
+    max-width:760px;
+    margin:0 auto;
+    background:var(--ivory);
+    border-radius:26px;
+    padding:48px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.25);
+    color:var(--ink);
+    position:relative;
+  }
+  .form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px 20px;
+  }
+  .field{ display:flex; flex-direction:column; gap:8px; }
+  .field.full{ grid-column:1 / -1; }
+  label{
+    font-size:13.5px; font-weight:700; color:var(--green-deep);
+  }
+  label .req{ color:var(--error); margin-right:2px; }
+  input, select, textarea{
+    font-family:'Tajawal',sans-serif;
+    font-size:15px;
+    padding:13px 16px;
+    border-radius:12px;
+    border:1.5px solid #E1D9C4;
+    background:#FFFDF9;
+    color:var(--ink);
+    transition:border-color .2s, box-shadow .2s;
+  }
+  input:focus, select:focus, textarea:focus{
+    outline:none;
+    border-color:var(--gold);
+    box-shadow:0 0 0 4px rgba(199,154,58,0.15);
+  }
+  textarea{ resize:vertical; min-height:90px; }
+  .error-msg{
+    font-size:12.5px; color:var(--error); min-height:16px; display:none;
+  }
+  .field.invalid input, .field.invalid select{ border-color:var(--error); }
+  .field.invalid .error-msg{ display:block; }
+
+  .submit-row{ margin-top:32px; text-align:center; }
+  .submit-btn{
+    background:var(--gold);
+    color:var(--green-deep);
+    border:none;
+    padding:16px 56px;
+    border-radius:999px;
+    font-family:'Tajawal',sans-serif;
+    font-weight:900;
+    font-size:16.5px;
+    cursor:pointer;
+    transition:transform .2s ease, background .2s ease;
+  }
+  .submit-btn:hover{ background:#D8AE55; transform:translateY(-2px); }
+  .submit-btn:focus-visible{ outline:3px solid var(--green-deep); outline-offset:3px; }
+  .submit-note{ font-size:12.5px; color:var(--ink-soft); margin-top:14px; }
+
+  /* success state */
+  .success-view{ text-align:center; padding:20px 0; display:none; }
+  .success-view.show{ display:block; }
+  .success-view .seal{ width:70px; height:70px; margin:0 auto 18px; }
+  .success-view h3{ font-size:26px; margin:0 0 10px; }
+  .success-view p{ color:var(--ink-soft); max-width:420px; margin:0 auto; line-height:1.8;}
+  .success-view .ref{
+    display:inline-block; margin-top:18px; background:var(--ivory-deep);
+    padding:8px 18px; border-radius:999px; font-weight:700; color:var(--green-deep); font-size:14px;
+  }
+
+  footer{
+    text-align:center; padding:34px 20px; background:var(--ivory-deep);
+    color:var(--ink-soft); font-size:13px;
+  }
+
+  @media (max-width:720px){
+    .form-grid{ grid-template-columns:1fr; }
+    .form-card{ padding:30px 22px; }
+    .cards{ grid-template-columns:1fr; }
+    .stats-row{ gap:28px; }
+    .branch.tl,.branch.br{ width:220px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; animation:none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="texture"></div>
+
+<section class="hero">
+  <svg class="branch tl" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10 190 C 60 140, 70 90, 130 40" stroke="#4C6B57" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+    <g id="petals-tl">
+      <ellipse cx="130" cy="40" rx="10" ry="16" fill="#FFFFFF" stroke="#E7CE94" stroke-width="1" transform="rotate(20 130 40)"/>
+      <ellipse cx="145" cy="30" rx="10" ry="16" fill="#FFFFFF" stroke="#E7CE94" stroke-width="1" transform="rotate(-30 145 30)"/>
+      <ellipse cx="125" cy="20" rx="9" ry="15" fill="#FFFFFF" stroke="#E7CE94" stroke-width="1" transform="rotate(70 125 20)"/>
+      <circle cx="132" cy="30" r="5" fill="#C79A3A"/>
+      <ellipse cx="90" cy="70" rx="7" ry="12" fill="#FFFFFF" stroke="#E7CE94" stroke-width="1" transform="rotate(40 90 70)"/>
+      <circle cx="92" cy="72" r="3.5" fill="#C79A3A"/>
+      <ellipse cx="55" cy="120" rx="6" ry="10" fill="#FFFFFF" stroke="#E7CE94" stroke-width="1" transform="rotate(-10 55 120)"/>
+      <circle cx="55" cy="122" r="3" fill="#C79A3A"/>
+    </g>
+  </svg>
+
+  <svg class="branch br" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10 190 C 60 140, 70 90, 130 40" stroke="#4C6B57" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+    <ellipse cx="130" cy="40" rx="10" ry="16" fill="#FFFFFF" stroke="#E7CE94" stroke-width="1" transform="rotate(20 130 40)"/>
+    <ellipse cx="145" cy="30" rx="10" ry="16" fill="#FFFFFF" stroke="#E7CE94" stroke-width="1" transform="rotate(-30 145 30)"/>
+    <circle cx="132" cy="30" r="5" fill="#C79A3A"/>
+    <ellipse cx="90" cy="70" rx="7" ry="12" fill="#FFFFFF" stroke="#E7CE94" stroke-width="1" transform="rotate(40 90 70)"/>
+    <circle cx="92" cy="72" r="3.5" fill="#C79A3A"/>
+  </svg>
+
+  <div class="eyebrow">التسجيل مفتوح للعام الدراسي الجديد</div>
+  <h1 class="school-name">مدرسة الشمامة<span class="petal-dot"></span></h1>
+  <p class="tagline">أهلًا بكم في مدرسة الشمامسة، من خلال هذه الصفحة يمكنكم تسجيل بياناتكم للانضمام إلى المدرسة بسهولة، وسيتم مراجعة الطلب والتواصل معكم.</p>
+  <button class="cta-btn" onclick="document.getElementById('form-section').scrollIntoView({behavior:'smooth'})">
+    ابدأ التسجيل الآن
+  </button>
+
+
+</section>
+
+<section class="info">
+  <h2>لماذا الشمامة؟</h2>
+  <p class="lead">نهدف إلى إعداد شمامسة يجمعون بين الحياة الروحية، ودراسة الألحان القبطية، وفهم الكتاب المقدس والعقيدة الأرثوذكسية، ليخدموا الكنيسة بمحبة وأمانة.</p>
+
+</section>
+
+<section class="form-section" id="form-section">
+  <div class="form-header">
+    <div class="eyebrow">استمارة التسجيل</div>
+    <h2>سجّل ابنك أو ابنتك اليوم</h2>
+    <p>يستغرق ملء الاستمارة أقل من ٥ دقائق، وسيتواصل معكم فريق القبول خلال ٤٨ ساعة.</p>
+  </div>
+
+  <div class="form-card">
+
+    <form id="regForm" novalidate>
+      <div class="form-grid">
+
+        <div class="field full">
+          <label>اسم الطالب الكامل <span class="req">*</span></label>
+          <input type="text" name="studentName" required placeholder="مثال: ميخائيل القمص مكسيموس">
+          <div class="error-msg">من فضلك أدخل اسم الطالب</div>
+        </div>
+
+        <div class="field">
+          <label>تاريخ الميلاد <span class="req">*</span></label>
+          <div style="display:flex; gap:8px;">
+            <select name="dobDay" required style="flex:1;">
+              <option value="">اليوم</option>
+            </select>
+            <select name="dobMonth" required style="flex:1.4;">
+              <option value="">الشهر</option>
+              <option value="01">يناير</option>
+              <option value="02">فبراير</option>
+              <option value="03">مارس</option>
+              <option value="04">أبريل</option>
+              <option value="05">مايو</option>
+              <option value="06">يونيو</option>
+              <option value="07">يوليو</option>
+              <option value="08">أغسطس</option>
+              <option value="09">سبتمبر</option>
+              <option value="10">أكتوبر</option>
+              <option value="11">نوفمبر</option>
+              <option value="12">ديسمبر</option>
+            </select>
+            <select name="dobYear" required style="flex:1;">
+              <option value="">السنة</option>
+            </select>
+          </div>
+          <div class="error-msg">من فضلك أدخل تاريخ الميلاد كاملًا</div>
+        </div>
+
+        <div class="field">
+          <label>الصف الدراسي المطلوب <span class="req">*</span></label>
+          <select name="grade" required>
+            <option value="">اختر الصف</option>
+            <option>روضة أولى (KG1)</option>
+            <option>روضة ثانية (KG2)</option>
+            <option>الصف الأول</option>
+            <option>الصف الثاني</option>
+            <option>الصف الثالث</option>
+            <option>الصف الرابع</option>
+            <option>الصف الخامس</option>
+            <option>الصف السادس</option>
+            <option>الصف السابع</option>
+            <option>الصف الثامن</option>
+            <option>الصف التاسع</option>
+          </select>
+          <div class="error-msg">من فضلك اختر الصف الدراسي</div>
+        </div>
+
+
+
+        <div class="field full">
+          <label>رقم هاتف الطالب أو ولي الأمر <span class="req">*</span></label>
+          <input type="tel" name="phone" required placeholder="01xxxxxxxxx">
+          <div class="error-msg">من فضلك أدخل رقم هاتف صحيح</div>
+        </div>
+
+
+      </div>
+
+      <div class="submit-row">
+        <button type="submit" class="submit-btn">إرسال طلب التسجيل</button>
+        <div class="submit-note">عند الإرسال، هتتفتح صفحة واتساب ببيانات الطلب جاهزة للإرسال لفريق القبول.</div>
+      </div>
+    </form>
+
+    <div class="success-view" id="successView">
+      <svg class="seal" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" fill="#F3ECDA" stroke="#C79A3A" stroke-width="2"/><path d="M20 33l8 8 16-18" stroke="#2F4A3B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3>تم استلام طلبكم بنجاح</h3>
+      <p>شكرًا لتسجيل طلبكم في مدرسة الشمامة. فتحنا لكم واتساب ببيانات الطلب جاهزة — اضغطوا "إرسال" هناك لإتمام التسجيل. لو الواتساب ما فتحش تلقائيًا، أو تحبوا ترسلوا عن طريق الإيميل كمان، استخدموا الأزرار تحت.</p>
+      <div class="ref" id="refNumber"></div>
+      <div style="margin-top:20px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+        <a id="whatsappSendBtn" href="#" target="_blank" style="background:#25D366; color:#fff; padding:12px 26px; border-radius:999px; text-decoration:none; font-weight:700; font-size:14.5px;">إرسال عبر واتساب</a>
+        <a id="emailSendBtn" href="#" style="background:var(--green-deep); color:var(--ivory); padding:12px 26px; border-radius:999px; text-decoration:none; font-weight:700; font-size:14.5px;">إرسال عبر البريد الإلكتروني</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  © مدرسة الشمامة — جميع الحقوق محفوظة
+  <br>
+  بواسطة م/نبيل ملاك
+</footer>
+
+<script>
+  const form = document.getElementById('regForm');
+  const successView = document.getElementById('successView');
+  const refNumber = document.getElementById('refNumber');
+
+  // populate day (1-31) and year options for Arabic DOB field
+  const daySelect = form.querySelector('select[name="dobDay"]');
+  const yearSelect = form.querySelector('select[name="dobYear"]');
+  for(let d = 1; d <= 31; d++){
+    const opt = document.createElement('option');
+    opt.value = String(d).padStart(2,'0');
+    opt.textContent = d;
+    daySelect.appendChild(opt);
+  }
+  const currentYear = new Date().getFullYear();
+  for(let y = currentYear; y >= currentYear - 90; y--){
+    const opt = document.createElement('option');
+    opt.value = y;
+    opt.textContent = y;
+    yearSelect.appendChild(opt);
+  }
+
+  function validateField(field){
+    const selects = field.querySelectorAll('select[name="dobDay"], select[name="dobMonth"], select[name="dobYear"]');
+    if(selects.length){
+      let valid = true;
+      selects.forEach(s => { if(!s.value) valid = false; });
+      field.classList.toggle('invalid', !valid);
+      return valid;
+    }
+    const input = field.querySelector('input, select');
+    if(!input) return true;
+    let valid = true;
+    if(input.hasAttribute('required') && !input.value.trim()){
+      valid = false;
+    }
+    if(input.type === 'email' && input.value.trim()){
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if(!re.test(input.value.trim())) valid = false;
+    }
+    if(input.type === 'tel' && input.value.trim()){
+      const re = /^[0-9+\-\s]{8,15}$/;
+      if(!re.test(input.value.trim())) valid = false;
+    }
+    field.classList.toggle('invalid', !valid);
+    return valid;
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const fields = form.querySelectorAll('.field');
+    let allValid = true;
+    fields.forEach(f => { if(!validateField(f)) allValid = false; });
+
+    if(!allValid){
+      const firstInvalid = form.querySelector('.field.invalid');
+      if(firstInvalid) firstInvalid.scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+
+    const ref = 'SHM-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random()*9000);
+    refNumber.textContent = 'رقم المرجع: ' + ref;
+
+    // build message from form data
+    const data = Object.fromEntries(new FormData(form).entries());
+    const message =
+      'طلب تسجيل جديد - مدرسة الشمامة' + '\n' +
+      'رقم المرجع: ' + ref + '\n' +
+      'اسم الطالب: ' + (data.studentName || '-') + '\n' +
+      'تاريخ الميلاد: ' + (data.dobDay || '-') + '/' + (data.dobMonth || '-') + '/' + (data.dobYear || '-') + '\n' +
+      'الصف الدراسي: ' + (data.grade || '-') + '\n' +
+      'رقم الهاتف (الطالب/ولي الأمر): ' + (data.phone || '-');
+
+    const whatsappNumber = '201205968370'; // 01205968370
+    const emailAddress = 'nabilmalaknabil44@gmail.com';
+
+    const whatsappUrl = 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(message);
+    const mailtoUrl = 'mailto:' + emailAddress + '?subject=' + encodeURIComponent('طلب تسجيل جديد - ' + ref) + '&body=' + encodeURIComponent(message);
+
+    // open whatsapp automatically with the data pre-filled
+    window.open(whatsappUrl, '_blank');
+
+    // store links on the success-view buttons as a fallback / for re-sending
+    document.getElementById('whatsappSendBtn').setAttribute('href', whatsappUrl);
+    document.getElementById('emailSendBtn').setAttribute('href', mailtoUrl);
+
+    form.style.display = 'none';
+    successView.classList.add('show');
+  });
+
+  form.querySelectorAll('input, select').forEach(input => {
+    input.addEventListener('blur', () => validateField(input.closest('.field')));
+  });
+</script>
+
+</body>
+</html>
